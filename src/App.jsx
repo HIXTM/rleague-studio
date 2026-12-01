@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
-import { Download, Plus, Sparkles, Trash2, Upload } from 'lucide-react';
+import { Download, Eye, Plus, SlidersHorizontal, Sparkles, Trash2, Upload } from 'lucide-react';
 import { ARENAS, DIVISIONS, THEMES } from './brand/tokens';
 import { TEMPLATES } from './templates/registry';
 import { parseScheduleText } from './utils/scheduleParser';
@@ -52,6 +52,25 @@ export default function App() {
   const [customLogos, setCustomLogos] = useState({});
   const [logoTeamName, setLogoTeamName] = useState('');
   const [exporting, setExporting] = useState(false);
+  const [mobileTab, setMobileTab] = useState('edit'); // 'edit' | 'preview'
+  const [previewScale, setPreviewScale] = useState(0.5);
+
+  useEffect(() => {
+    const updateScale = () => {
+      const vw = window.innerWidth;
+      if (vw <= 960) {
+        const avail = Math.max(260, vw - 32);
+        setPreviewScale(Math.min(0.55, avail / 1080));
+      } else {
+        const availW = vw - 520;
+        const availH = window.innerHeight - 120;
+        setPreviewScale(Math.min(0.5, availW / 1080, availH / 1350));
+      }
+    };
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, []);
 
   const exportRef = useRef(null);
   const activeTemplate = TEMPLATES.find(t => t.id === activeTemplateId) || TEMPLATES[0];
@@ -177,8 +196,26 @@ export default function App() {
         </div>
       </header>
 
+      {/* Mobile Tab Switcher */}
+      <div className="mobile-tabs">
+        <button
+          className={`mobile-tab ${mobileTab === 'edit' ? 'active' : ''}`}
+          onClick={() => setMobileTab('edit')}
+        >
+          <SlidersHorizontal size={16} />
+          Редактор
+        </button>
+        <button
+          className={`mobile-tab ${mobileTab === 'preview' ? 'active' : ''}`}
+          onClick={() => setMobileTab('preview')}
+        >
+          <Eye size={16} />
+          Предпросмотр
+        </button>
+      </div>
+
       {/* Main Split Workspace */}
-      <main className="workspace">
+      <main className={`workspace mobile-view-${mobileTab}`}>
         {/* Left Controls */}
         <aside className="sidebar">
           {/* Smart Paste */}
@@ -326,8 +363,17 @@ export default function App() {
 
         {/* Right Live Preview */}
         <section className="preview-stage">
-          <div className="preview-scaler">
-            <div className="preview-frame-shadow">
+          <div
+            className="preview-scaler"
+            style={{
+              width: Math.round(1080 * previewScale),
+              height: Math.round(1350 * previewScale),
+            }}
+          >
+            <div
+              className="preview-frame-shadow"
+              style={{ transform: `scale(${previewScale})` }}
+            >
               <PosterComponent data={data} customLogos={customLogos} />
             </div>
           </div>
