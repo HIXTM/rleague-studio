@@ -1,0 +1,330 @@
+[
+  {
+    "slug": "avangard",
+    "name": "Авангард",
+    "aliases": [
+      "авангард"
+    ],
+    "initials": "АВ"
+  },
+  {
+    "slug": "adrenalin",
+    "name": "Адреналин",
+    "aliases": [
+      "адреналин"
+    ],
+    "initials": "АД"
+  },
+  {
+    "slug": "barrakuda",
+    "name": "Барракуда",
+    "aliases": [
+      "барракуда"
+    ],
+    "initials": "БА"
+  },
+  {
+    "slug": "varyag",
+    "name": "Варягъ",
+    "aliases": [
+      "варягъ"
+    ],
+    "initials": "ВА"
+  },
+  {
+    "slug": "viktoriya-okkervil",
+    "name": "Виктория-Оккервиль",
+    "aliases": [
+      "виктория-оккервиль"
+    ],
+    "initials": "ВИ"
+  },
+  {
+    "slug": "vodokanal",
+    "name": "Водоканал",
+    "aliases": [
+      "водоканал"
+    ],
+    "initials": "ВО"
+  },
+  {
+    "slug": "dinamo-okkervil",
+    "name": "Динамо-Оккервиль",
+    "aliases": [
+      "динамо-оккервиль"
+    ],
+    "initials": "ДИ"
+  },
+  {
+    "slug": "dyussh-34-chempion-34",
+    "name": "ДЮСШ &#34;Чемпион&#34;",
+    "aliases": [
+      "дюсш &#34;чемпион&#34;"
+    ],
+    "initials": "Д&"
+  },
+  {
+    "slug": "ifbk-akuly",
+    "name": "ИФБК Акулы",
+    "aliases": [
+      "ифбк акулы"
+    ],
+    "initials": "ИА"
+  },
+  {
+    "slug": "yeti",
+    "name": "Йети",
+    "aliases": [
+      "йети"
+    ],
+    "initials": "ЙЕ"
+  },
+  {
+    "slug": "kobra",
+    "name": "Кобра",
+    "aliases": [
+      "кобра"
+    ],
+    "initials": "КО"
+  },
+  {
+    "slug": "kronverkskie-barsy",
+    "name": "Кронверкские барсы",
+    "aliases": [
+      "кронверкские барсы"
+    ],
+    "initials": "КБ"
+  },
+  {
+    "slug": "lada",
+    "name": "Лада",
+    "aliases": [
+      "лада"
+    ],
+    "initials": "ЛА"
+  },
+  {
+    "slug": "lisy",
+    "name": "Лисы",
+    "aliases": [
+      "лисы"
+    ],
+    "initials": "ЛИ"
+  },
+  {
+    "slug": "megalion",
+    "name": "Мегалион",
+    "aliases": [
+      "мегалион"
+    ],
+    "initials": "МЕ"
+  },
+  {
+    "slug": "monolit",
+    "name": "Монолит",
+    "aliases": [
+      "монолит"
+    ],
+    "initials": "МО"
+  },
+  {
+    "slug": "neva",
+    "name": "Нева",
+    "aliases": [
+      "нева"
+    ],
+    "initials": "НЕ"
+  },
+  {
+    "slug": "neva-2",
+    "name": "Нева 2",
+    "aliases": [
+      "нева 2"
+    ],
+    "initials": "Н2"
+  },
+  {
+    "slug": "nevskaya-druzhina",
+    "name": "Невская Дружина",
+    "aliases": [
+      "невская дружина"
+    ],
+    "initials": "НД"
+  },
+  {
+    "slug": "nizhegorodets",
+    "name": "Нижегородец",
+    "aliases": [
+      "нижегородец"
+    ],
+    "initials": "НИ"
+  },
+  {
+    "slug": "nika",
+    "name": "Ника",
+    "aliases": [
+      "ника"
+    ],
+    "initials": "НИ"
+  },
+  {
+    "slug": "novgu",
+    "name": "НовГУ",
+    "aliases": [
+      "новгу"
+    ],
+    "initials": "НО"
+  },
+  {
+    "slug": "nord-siti",
+    "name": "Норд Сити",
+    "aliases": [
+      "норд сити"
+    ],
+    "initials": "НС"
+  },
+  {
+    "slug": "nord-siti-2",
+    "name": "Норд Сити 2",
+    "aliases": [
+      "норд сити 2"
+    ],
+    "initials": "НС"
+  },
+  {
+    "slug": "okkervil",
+    "name": "Оккервиль",
+    "aliases": [
+      "оккервиль"
+    ],
+    "initials": "ОК"
+  },
+  {
+    "slug": "okkervil-black",
+    "name": "Оккервиль Black",
+    "aliases": [
+      "оккервиль black"
+    ],
+    "initials": "ОB"
+  },
+  {
+    "slug": "okkervil-dads",
+    "name": "Оккервиль Dads",
+    "aliases": [
+      "оккервиль dads"
+    ],
+    "initials": "ОD"
+  },
+  {
+    "slug": "onezhets",
+    "name": "Онежец",
+    "aliases": [
+      "онежец"
+    ],
+    "initials": "ОН"
+  },
+  {
+    "slug": "otradnoe",
+    "name": "Отрадное",
+    "aliases": [
+      "отрадное"
+    ],
+    "initials": "ОТ"
+  },
+  {
+    "slug": "pozitiv",
+    "name": "Позитив",
+    "aliases": [
+      "позитив"
+    ],
+    "initials": "ПО"
+  },
+  {
+    "slug": "sbornaya-ugandy",
+    "name": "Сборная Уганды",
+    "aliases": [
+      "сборная уганды"
+    ],
+    "initials": "СУ"
+  },
+  {
+    "slug": "sparta",
+    "name": "Спарта",
+    "aliases": [
+      "спарта"
+    ],
+    "initials": "СП"
+  },
+  {
+    "slug": "sparta-dark",
+    "name": "Спарта Dark",
+    "aliases": [
+      "спарта dark"
+    ],
+    "initials": "СD"
+  },
+  {
+    "slug": "sssr",
+    "name": "СССР",
+    "aliases": [
+      "ссср"
+    ],
+    "initials": "СС"
+  },
+  {
+    "slug": "start",
+    "name": "Старт",
+    "aliases": [
+      "старт"
+    ],
+    "initials": "СТ"
+  },
+  {
+    "slug": "turbostroitel",
+    "name": "Турбостроитель",
+    "aliases": [
+      "турбостроитель"
+    ],
+    "initials": "ТУ"
+  },
+  {
+    "slug": "hokkeynyy-gorod-ska",
+    "name": "Хоккейный Город СКА",
+    "aliases": [
+      "хоккейный город ска"
+    ],
+    "initials": "ХГ"
+  },
+  {
+    "slug": "hokkeynyy-gorod-ska-2",
+    "name": "Хоккейный Город СКА-2",
+    "aliases": [
+      "хоккейный город ска-2"
+    ],
+    "initials": "ХГ"
+  },
+  {
+    "slug": "shuyskie-lastochki",
+    "name": "Шуйские ласточки",
+    "aliases": [
+      "шуйские ласточки"
+    ],
+    "initials": "ШЛ"
+  },
+  {
+    "slug": "yu-piter",
+    "name": "Ю-Питер",
+    "aliases": [
+      "ю-питер"
+    ],
+    "initials": "Ю-"
+  },
+  {
+    "slug": "yastreby",
+    "name": "Ястребы",
+    "aliases": [
+      "ястребы"
+    ],
+    "initials": "ЯС"
+  }
+]
