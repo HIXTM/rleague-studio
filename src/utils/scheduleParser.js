@@ -42,9 +42,12 @@ export function normalizeDivision(raw) {
 
 function detectArena(text) {
   const low = text.toLowerCase();
-  for (const a of ARENAS) {
+  // Check specific field #2 before generic Fabrika #1
+  const ordered = [...ARENAS].sort((a, b) => (b.id === 'fabrika-2' ? 1 : a.id === 'fabrika-2' ? -1 : 0));
+  for (const a of ordered) {
     if (a.keywords.some(k => low.includes(k))) return a.id;
   }
+  if (low.includes('фабрика') || low.includes('софийск') || low.includes('fabrika')) return 'fabrika-1';
   return null;
 }
 

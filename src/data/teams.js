@@ -6,18 +6,29 @@ const EXTRA_ALIASES = {
   'varyag': ['варяг'],
   'hokkeynyy-gorod-ska': ['хг ска', 'ска'],
   'hokkeynyy-gorod-ska-2': ['хг ска-2', 'ска-2', 'ска 2'],
-  'yu-piter': ['юпитер', 'ю питер'],
+  'yu-piter': ['юпитер', 'ю питер', 'u-piter'],
   'nord-siti': ['nord city', 'норд-сити'],
+  'dyussh-chempion': ['дюсш чемпион', 'чемпион', 'сш чемпион', 'дюсш'],
 };
+
+function normKey(s) {
+  return (s || '')
+    .replace(/&#34;|&quot;/gi, '')
+    .replace(/["'«»„“]/g, '')
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export const TEAMS = GENERATED_TEAMS.map(t => ({
   ...t,
-  aliases: [...new Set([...(t.aliases || []), ...(EXTRA_ALIASES[t.slug] || [])])],
+  aliases: [...new Set([normKey(t.name), ...(t.aliases || []).map(normKey), ...(EXTRA_ALIASES[t.slug] || []).map(normKey)])].filter(Boolean),
 }));
 
 export function resolveTeam(rawName, customLogos = {}) {
-  const clean = (rawName || '').trim();
-  const low = clean.toLowerCase().replace(/\s+/g, ' ');
+  const clean = (rawName || '').replace(/&#34;|&quot;/gi, '"').trim();
+  const low = normKey(clean);
 
   // 1. Custom uploaded logo first
   if (customLogos[low]) {
@@ -26,7 +37,7 @@ export function resolveTeam(rawName, customLogos = {}) {
 
   // 2. Exact name or alias match
   for (const t of TEAMS) {
-    if (t.name.toLowerCase() === low || t.aliases.includes(low)) {
+    if (normKey(t.name) === low || t.aliases.includes(low)) {
       return {
         name: clean || t.name,
         slug: t.slug,
