@@ -36,18 +36,16 @@ const PRESETS = {
 16:00 "Лада" - "Ю-Питер" (Р-лига Pw)`,
 };
 
-const initialParsed = parseScheduleText(PRESETS.mono);
-
 export default function App() {
   const [activeTemplateId, setActiveTemplateId] = useState('schedule');
-  const [rawInput, setRawInput] = useState(PRESETS.mono);
+  const [rawInput, setRawInput] = useState('');
   const [data, setData] = useState({
     themeId: 'mono',
-    arenaId: initialParsed.arenaId || 'neva',
-    division: 'Р3',
-    date: initialParsed.dateStr || '18 ОКТЯБРЯ 2026',
+    arenaId: 'neva',
+    division: '',
+    date: '',
     monoLogos: true,
-    matches: initialParsed.matches,
+    matches: [],
   });
   const [customLogos, setCustomLogos] = useState({});
   const [logoTeamName, setLogoTeamName] = useState('');
@@ -112,7 +110,7 @@ export default function App() {
       ...prev,
       matches: [
         ...prev.matches,
-        { id: `m_${Date.now()}`, time: '18:00', division: prev.division || 'Р3', home: 'Нева', away: 'Спарта' },
+        { id: `m_${Date.now()}`, time: '', division: '', home: '', away: '' },
       ],
     }));
   };
@@ -275,6 +273,7 @@ export default function App() {
                 <span>Дата</span>
                 <input
                   type="text"
+                  placeholder="Напр. 6 ДЕКАБРЯ 2026"
                   value={data.date}
                   onChange={e => setData(prev => ({ ...prev, date: e.target.value.toUpperCase() }))}
                 />

@@ -76,7 +76,11 @@ function detectDate(text) {
 }
 
 function stripQuotes(s) {
-  return (s || '').trim().replace(/^["'«»„“]+|["'«»„“]+$/g, '').trim();
+  let out = (s || '').trim();
+  while (out.length >= 2 && /^["'«»„“]/.test(out) && /["'«»„“]$/.test(out)) {
+    out = out.slice(1, -1).trim();
+  }
+  return out;
 }
 
 function splitTeams(str) {

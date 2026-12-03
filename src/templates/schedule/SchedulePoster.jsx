@@ -214,10 +214,10 @@ export default function SchedulePoster({ data, customLogos = {} }) {
               <div
                 key={m.id || idx}
                 style={{
-                  display: 'flex',
+                  display: 'grid',
+                  gridTemplateColumns: 'minmax(0, 1fr) 140px minmax(0, 1fr)',
                   alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 16,
+                  columnGap: 16,
                   padding: `${rowPadY}px 20px`,
                   borderRadius: 16,
                   backgroundColor: COLORS.bgLight,
@@ -225,7 +225,7 @@ export default function SchedulePoster({ data, customLogos = {} }) {
                 }}
               >
                 {/* Home */}
-                <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
                   <TeamAvatar
                     team={homeTeam}
                     accent={theme.accent}
@@ -252,16 +252,19 @@ export default function SchedulePoster({ data, customLogos = {} }) {
                 {/* Time & Division */}
                 <div
                   style={{
-                    width: 132,
-                    flexShrink: 0,
+                    width: '100%',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
-                    gap: 2,
+                    justifyContent: 'center',
+                    textAlign: 'center',
+                    gap: 3,
                   }}
                 >
                   <div
                     style={{
+                      width: '100%',
+                      textAlign: 'center',
                       fontFamily: "'Unbounded', sans-serif",
                       fontWeight: 700,
                       fontSize: timeFontSize,
@@ -269,15 +272,17 @@ export default function SchedulePoster({ data, customLogos = {} }) {
                       lineHeight: 1.1,
                     }}
                   >
-                    {m.time || '00:00'}
+                    {m.time || '—'}
                   </div>
                   {theme.showDivTag && m.division && (
                     <div
                       style={{
+                        width: '100%',
+                        textAlign: 'center',
                         fontSize: 13,
                         fontWeight: 700,
                         color: COLORS.muted,
-                        letterSpacing: '0.04em',
+                        lineHeight: 1.15,
                       }}
                     >
                       {m.division}
@@ -286,7 +291,7 @@ export default function SchedulePoster({ data, customLogos = {} }) {
                 </div>
 
                 {/* Away */}
-                <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
                   <div
                     style={{
                       flex: 1,
@@ -325,17 +330,19 @@ export default function SchedulePoster({ data, customLogos = {} }) {
           zIndex: 1,
         }}
       >
-        <div
-          style={{
-            fontFamily: "'Unbounded', sans-serif",
-            fontWeight: 700,
-            fontSize: 28,
-            color: theme.accent,
-            textAlign: 'center',
-          }}
-        >
-          {data.date || '18 ОКТЯБРЯ 2026'}
-        </div>
+        {data.date && (
+          <div
+            style={{
+              fontFamily: "'Unbounded', sans-serif",
+              fontWeight: 700,
+              fontSize: 28,
+              color: theme.accent,
+              textAlign: 'center',
+            }}
+          >
+            {data.date}
+          </div>
+        )}
         <div
           style={{
             fontSize: 16,
